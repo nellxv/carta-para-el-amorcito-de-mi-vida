@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10 cosas que odio de ti — Para Reili</title>
+
+  <!-- Google Fonts: Editorial Serif, Cinema Poem Serif, 2016-2017 Handwritten & Clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE RESET (Style B: Luminous Turquoise & Pearl)
+       ===================================================================== */
+    :root {
+      --bg-base: #f4fbfa;
+      --bg-cream: #fffdf8;
+      --bg-aqua: #e8f8f7;
+      --aqua-light: #ccf5f3;
+      --aqua-glow: #8ee6e1;
+      --aqua-mid: #56d1cb;
+      --aqua-primary: #2ebdb9;
+      --aqua-deep: #1c9fa3;
+      --teal-ink: #104146;
+      --teal-secondary: #285f64;
+      --teal-muted: #4f8488;
+      --champagne: #d9c39e;
+      --pearl: #ffffff;
+      --ivory: #fdfaf3;
+      --shadow-soft: 0 18px 45px -16px rgba(28, 159, 163, 0.18), 0 6px 18px -6px rgba(16, 65, 70, 0.08);
+      --shadow-card: 0 14px 32px -10px rgba(16, 65, 70, 0.12), 0 3px 10px -2px rgba(28, 159, 163, 0.1);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-poem: 'Cormorant Garamond', Georgia, serif;
+      --font-hand: 'Caveat', cursive;
+      --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: var(--font-ui);
+      color: var(--teal-ink);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(165, 236, 231, 0.55) 0%, transparent 46%),
+        radial-gradient(circle at 88% 18%, rgba(204, 245, 243, 0.72) 0%, transparent 44%),
+        radial-gradient(circle at 50% 48%, rgba(255, 253, 248, 0.92) 0%, transparent 62%),
+        radial-gradient(circle at 18% 78%, rgba(105, 218, 211, 0.28) 0%, transparent 50%),
+        radial-gradient(circle at 84% 88%, rgba(165, 236, 231, 0.42) 0%, transparent 48%),
+        linear-gradient(180deg, #f1fbfa 0%, #fffdf8 42%, #e9f8f7 78%, #f6fcfb 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Faint dreamy film grain overlay (non-interactive) */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient Canvas for Bokeh & Floating Petals */
+    #ambienceCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Burst Canvas for Interactive Sparkles & Hearts */
+    #burstCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 950;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Scroll Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =====================================================================
+       2. PORTADA (HERO SECTION)
+       ===================================================================== */
+    .hero {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4.5rem 1.25rem 3.5rem;
+      position: relative;
+      text-align: center;
+    }
+
+    /* Decorative botanical SVG corners */
+    .botanical-decor {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.48;
+      z-index: 0;
+      color: var(--aqua-deep);
+    }
+    .botanical-top-left {
+      top: 1.5rem;
+      left: -1.5rem;
+      width: clamp(150px, 22vw, 270px);
+      transform: rotate(-12deg);
+    }
+    .botanical-bottom-right {
+      bottom: 1.5rem;
+      right: -1.5rem;
+      width: clamp(160px, 24vw, 280px);
+      transform: rotate(168deg);
+    }
+
+    /* Twinkling 4-point stars */
+    .twinkle-star {
+      position: absolute;
+      color: var(--aqua-deep);
+      pointer-events: none;
+      opacity: 0.5;
+      animation: twinkle 4.2s ease-in-out infinite;
+    }
+    .twinkle-star.gold {
+      color: var(--champagne);
+      opacity: 0.7;
+    }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.82) rotate(0deg); opacity: 0.25; }
+      50% { transform: scale(1.18) rotate(12deg); opacity: 0.92; }
+    }
+
+    /* Layered 2016–2017 Ethereal Scrapbook Cover Frame */
+    .hero-frame {
+      position: relative;
+      max-width: 720px;
+      width: 100%;
+      padding: clamp(2.8rem, 6vw, 4.5rem) clamp(1.5rem, 5vw, 3.6rem);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 251, 250, 0.72) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 28px;
+      box-shadow:
+        0 28px 65px -20px rgba(28, 159, 163, 0.22),
+        0 0 0 1px rgba(142, 230, 225, 0.35),
+        inset 0 0 40px rgba(255, 255, 255, 0.75);
+      z-index: 2;
+    }
+
+    /* Inner delicate double frame */
+    .hero-frame::before {
+      content: '';
+      position: absolute;
+      inset: 14px;
+      border-radius: 20px;
+      border: 1px dashed rgba(46, 189, 185, 0.35);
+      pointer-events: none;
+    }
+
+    /* Washi tape corners */
+    .washi {
+      position: absolute;
+      height: 28px;
+      background: rgba(142, 230, 225, 0.42);
+      backdrop-filter: blur(4px);
+      box-shadow: 0 2px 8px rgba(16, 65, 70, 0.08);
+      border-left: 2px dotted rgba(255, 255, 255, 0.7);
+      border-right: 2px dotted rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .washi-hero-tl {
+      width: 112px;
+      top: -12px;
+      left: 26px;
+      transform: rotate(-18deg);
+      background: linear-gradient(90deg, rgba(165, 236, 231, 0.52), rgba(204, 245, 243, 0.65));
+    }
+    .washi-hero-tr {
+      width: 105px;
+      top: -11px;
+      right: 28px;
+      transform: rotate(16deg);
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.62), rgba(142, 230, 225, 0.48));
+    }
+
+    .hero-emblem {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+      color: var(--aqua-deep);
+      opacity: 0.85;
+    }
+    .hero-emblem-line {
+      width: 36px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--aqua-primary), transparent);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(2.55rem, 6.8vw, 4.65rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--teal-ink);
+      text-shadow: 0 2px 24px rgba(142, 230, 225, 0.5);
+      margin-bottom: 2rem;
+    }
+
+    /* Vintage Polaroid Metadata Card */
+    .hero-polaroid-meta {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--pearl);
+      padding: 1.15rem 2.2rem 1.35rem;
+      border-radius: 6px;
+      border: 1px solid rgba(217, 195, 158, 0.35);
+      box-shadow: 0 12px 28px -10px rgba(16, 65, 70, 0.14), 0 2px 6px rgba(16, 65, 70, 0.05);
+      transform: rotate(-1.5deg);
+      margin-bottom: 2.3rem;
+      transition: transform 0.4s ease;
+    }
+    .hero-polaroid-meta:hover {
+      transform: rotate(0deg) translateY(-2px);
+    }
+    .meta-row {
+      font-family: var(--font-poem);
+      font-size: clamp(1.2rem, 2.8vw, 1.42rem);
+      color: var(--teal-ink);
+      letter-spacing: 0.02em;
+    }
+    .meta-row strong {
+      font-weight: 600;
+      color: var(--aqua-deep);
+    }
+    .meta-date {
+      margin-top: 0.35rem;
+      padding-top: 0.45rem;
+      width: 100%;
+      border-top: 1px dashed rgba(46, 189, 185, 0.32);
+      font-family: var(--font-hand);
+      font-size: 1.35rem;
+      color: var(--teal-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* Primary Interactive CTA Button */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 1rem 2.15rem;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2ebdb9 0%, #1c9fa3 100%);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow:
+        0 12px 28px -8px rgba(28, 159, 163, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, filter 0.3s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 18px 34px -8px rgba(28, 159, 163, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      filter: brightness(1.04);
+    }
+    .btn-primary:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* =====================================================================
+       3. MUSIC DEDICATION PLAYER ("Mi Bello Ángel" — Natanael Cano)
+       ===================================================================== */
+    .music-section {
+      padding: 1rem 1.25rem 3.5rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .music-card {
+      width: 100%;
+      max-width: 560px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(232, 248, 247, 0.72));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 26px;
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .music-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      border: 1px solid rgba(86, 209, 203, 0.25);
+      pointer-events: none;
+    }
+
+    /* Vinyl Disc */
+    .vinyl-wrap {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(16, 65, 70, 0.22);
+    }
+    .vinyl-disc {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        repeating-radial-gradient(circle at center, #183a3e 0px, #183a3e 2px, #235055 3px, #183a3e 5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: spinVinyl 7s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-disc.playing {
+      animation-play-state: running;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(from 30deg, transparent 0deg, rgba(255, 255, 255, 0.22) 35deg, transparent 70deg, transparent 190deg, rgba(255, 255, 255, 0.16) 225deg, transparent 265deg);
+      pointer-events: none;
+    }
+    .vinyl-label {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ccf5f3, #2ebdb9);
+      border: 2px solid #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .vinyl-hole {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #104146;
+    }
+
+    .music-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .music-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--aqua-deep);
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .music-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.32rem;
+      color: var(--teal-ink);
+      line-height: 1.15;
+    }
+    .music-artist {
+      font-size: 0.88rem;
+      color: var(--teal-secondary);
+      margin-bottom: 0.65rem;
+    }
+
+    /* Progress bar + Equalizer */
+    .music-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+    .music-bar-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(28, 159, 163, 0.16);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .music-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #56d1cb, #1c9fa3);
+      transition: width 0.25s linear;
+    }
+
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+    .eq-bar {
+      width: 3px;
+      border-radius: 2px;
+      background: var(--aqua-primary);
+      height: 4px;
+      transition: height 0.2s ease;
+    }
+    .equalizer.playing .eq-bar:nth-child(1) { animation: eqBounce 0.9s ease-in-out infinite; }
+    .equalizer.playing .eq-bar:nth-child(2) { animation: eqBounce 0.7s ease-in-out infinite 0.15s; }
+    .equalizer.playing .eq-bar:nth-child(3) { animation: eqBounce 1.1s ease-in-out infinite 0.3s; }
+    .equalizer.playing .eq-bar:nth-child(4) { animation: eqBounce 0.8s ease-in-out infinite 0.1s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    .music-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .music-status-note {
+      font-size: 0.72rem;
+      color: var(--teal-muted);
+    }
+    .mp3-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--aqua-deep);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(46, 189, 185, 0.32);
+      border-radius: 999px;
+      padding: 0.22rem 0.65rem;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+    .mp3-pill:hover {
+      background: var(--aqua-light);
+      transform: translateY(-1px);
+    }
+
+    .music-play-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: linear-gradient(135deg, #2ebdb9, #1c9fa3);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -5px rgba(28, 159, 163, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .music-play-btn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 10px 22px -4px rgba(28, 159, 163, 0.55);
+    }
+
+    /* Floating compact audio pill (bottom-right after scrolling) */
+    .floating-audio-pill {
+      position: fixed;
+      right: 1.1rem;
+      bottom: 1.1rem;
+      z-index: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.95rem 0.55rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(86, 209, 203, 0.45);
+      box-shadow: 0 10px 26px -8px rgba(16, 65, 70, 0.2);
+      color: var(--teal-ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .floating-audio-pill.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .floating-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2ebdb9, #1c9fa3);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    /* =====================================================================
+       4. LAS 10 CARTAS INTERACTIVAS (2016–2017 Polaroid / Vintage Notes)
+       ===================================================================== */
+    .cards-section {
+      padding: 3.5rem 1.25rem 5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 2.3rem;
+    }
+    .section-hand-tag {
+      font-family: var(--font-hand);
+      font-size: clamp(2rem, 4.5vw, 2.75rem);
+      color: var(--aqua-deep);
+      display: inline-block;
+      line-height: 1;
+      margin-bottom: 0.55rem;
+    }
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      margin: 0 auto 1.4rem;
+      max-width: 260px;
+      color: var(--aqua-primary);
+    }
+    .section-divider span.line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(46, 189, 185, 0.55), transparent);
+    }
+
+    /* Controls / Progress bar */
+    .tracker-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .tracker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 1.05rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(86, 209, 203, 0.4);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--teal-ink);
+      box-shadow: 0 4px 14px -6px rgba(28, 159, 163, 0.2);
+    }
+    .utility-btn {
+      padding: 0.46rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(46, 189, 185, 0.35);
+      background: rgba(232, 248, 247, 0.72);
+      color: var(--teal-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .utility-btn:hover {
+      background: var(--pearl);
+      color: var(--aqua-deep);
+      border-color: var(--aqua-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Responsive Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem 2rem;
+      margin-top: 2.8rem;
+    }
+
+    /* 3D Flip Card Wrapper */
+    .note-card {
+      position: relative;
+      perspective: 1200px;
+      min-height: 268px;
+      cursor: pointer;
+      transform: rotate(var(--card-tilt, 0deg));
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .note-card:hover {
+      transform: rotate(0deg) translateY(-5px);
+      z-index: 4;
+    }
+
+    /* Washi tape on top of each Polaroid card */
+    .note-washi {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      width: 88px;
+      height: 22px;
+      transform: translateX(-50%) rotate(var(--tape-tilt, -2deg));
+      background: var(--tape-color, rgba(142, 230, 225, 0.55));
+      border-left: 2px dotted rgba(255, 255, 255, 0.75);
+      border-right: 2px dotted rgba(255, 255, 255, 0.75);
+      box-shadow: 0 2px 6px rgba(16, 65, 70, 0.09);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .note-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 268px;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .note-card.flipped .note-inner {
+      transform: rotateY(180deg);
+    }
+
+    .note-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      box-shadow: var(--shadow-card);
+      border: 8px solid #fffdf9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* FRONT of Card: Vintage pearl-aqua postcard */
+    .note-front {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.72), transparent 55%),
+        radial-gradient(rgba(46, 189, 185, 0.14) 1px, transparent 1px),
+        linear-gradient(155deg, #e5f7f6 0%, #cff1ef 55%, #dff6f4 100%);
+      background-size: 100% 100%, 16px 16px, 100% 100%;
+      padding: 1.5rem 1.4rem 1.3rem;
+      align-items: center;
+      text-align: center;
+    }
+    .note-front::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(28, 159, 163, 0.24);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .front-top-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--teal-muted);
+      padding: 0 0.25rem;
+    }
+    .postmark-stamp {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.18rem 0.45rem;
+      border: 1px dashed rgba(28, 159, 163, 0.42);
+      border-radius: 4px;
+      font-family: var(--font-ui);
+      font-size: 0.62rem;
+      color: var(--aqua-deep);
+    }
+
+    .front-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      my: auto;
+    }
+    .front-number {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 3.35rem;
+      line-height: 1;
+      color: var(--aqua-deep);
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+    }
+    .front-prompt {
+      font-family: var(--font-hand);
+      font-size: 1.38rem;
+      color: var(--teal-secondary);
+      opacity: 0.9;
+    }
+
+    /* BACK of Card: Ruled cream love-note stationery */
+    .note-back {
+      transform: rotateY(180deg);
+      background-color: #fffef9;
+      background-image:
+        linear-gradient(90deg, transparent 34px, rgba(86, 209, 203, 0.32) 35px, transparent 36px),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, rgba(142, 230, 225, 0.34) 28px);
+      padding: 1.45rem 1.45rem 1.35rem 2.75rem;
+      text-align: left;
+    }
+    .note-back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(46, 189, 185, 0.28);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+    .note-back-label {
+      font-family: var(--font-hand);
+      font-size: 1.42rem;
+      font-weight: 600;
+      color: var(--aqua-deep);
+      line-height: 1;
+    }
+    .note-back-spark {
+      color: var(--champagne);
+      font-size: 0.95rem;
+    }
+    .note-back-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .note-back-text {
+      font-family: var(--font-poem);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.25rem, 2.3vw, 1.42rem);
+      line-height: 1.5;
+      color: #114b50;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+    .note-back-footer {
+      text-align: right;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: var(--teal-muted);
+      margin-top: 0.65rem;
+      opacity: 0.8;
+    }
+
+    /* Final unlock button under cards */
+    .cards-finale-cta {
+      text-align: center;
+      margin-top: 3.4rem;
+    }
+    .btn-unlock {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.95rem 2.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(46, 189, 185, 0.4);
+      background: rgba(255, 255, 255, 0.82);
+      color: var(--aqua-deep);
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+    .btn-unlock:hover {
+      background: var(--aqua-light);
+      transform: translateY(-2px);
+    }
+    .btn-unlock.ready {
+      background: linear-gradient(135deg, #2ebdb9 0%, #1c9fa3 100%);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 30px -6px rgba(28, 159, 163, 0.55);
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 12px 30px -6px rgba(28, 159, 163, 0.5), 0 0 0 0 rgba(86, 209, 203, 0.45); }
+      50% { box-shadow: 0 16px 36px -6px rgba(28, 159, 163, 0.65), 0 0 0 12px rgba(86, 209, 203, 0); }
+    }
+
+    /* =====================================================================
+       5. EL FINAL (GRAND REVEAL + SEALED VINTAGE ENVELOPE)
+       ===================================================================== */
+    .final-section {
+      position: relative;
+      padding: 5.5rem 1.25rem 5rem;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(165, 236, 231, 0.5) 0%, transparent 62%),
+        radial-gradient(ellipse at 50% 80%, rgba(255, 253, 248, 0.95) 0%, transparent 65%);
+      text-align: center;
+    }
+
+    .final-container {
+      max-width: 780px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .turning-point-quote {
+      font-family: var(--font-poem);
+      font-style: italic;
+      font-weight: 500;
+      font-size: clamp(1.7rem, 4.1vw, 2.55rem);
+      line-height: 1.42;
+      color: var(--teal-ink);
+      padding: 0 0.5rem;
+      margin: 1.2rem auto 1.8rem;
+      position: relative;
+      max-width: 720px;
+    }
+    .turning-point-underline {
+      width: 140px;
+      height: 2px;
+      margin: 1.5rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--aqua-primary), var(--champagne), var(--aqua-primary), transparent);
+      border-radius: 99px;
+    }
+
+    .bridge-phrase {
+      font-family: var(--font-hand);
+      font-size: clamp(1.55rem, 3.6vw, 2rem);
+      line-height: 1.38;
+      color: var(--teal-secondary);
+      max-width: 600px;
+      margin: 0 auto 3.2rem;
+    }
+
+    /* Interactive Sealed Envelope */
+    .envelope-stage {
+      position: relative;
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      perspective: 1200px;
+    }
+    .envelope-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      max-height: 300px;
+      margin: 0 auto;
+      background: linear-gradient(155deg, #e7f7f6 0%, #d4f1ef 100%);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 24px 52px -18px rgba(16, 65, 70, 0.25), 0 4px 12px rgba(28, 159, 163, 0.12);
+      cursor: pointer;
+      transition: transform 0.5s ease, opacity 0.6s ease;
+      overflow: visible;
+    }
+    .envelope-box:hover:not(.opened) {
+      transform: translateY(-4px);
+    }
+    .envelope-box.opened {
+      opacity: 0.9;
+      cursor: default;
+    }
+
+    /* Envelope side & bottom folds */
+    .env-fold-left, .env-fold-right, .env-fold-bottom {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: 14px;
+    }
+    .env-fold-left {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(212, 241, 239, 0.7));
+      clip-path: polygon(0 0, 52% 52%, 0 100%);
+    }
+    .env-fold-right {
+      background: linear-gradient(225deg, rgba(255, 255, 255, 0.52), rgba(204, 240, 238, 0.75));
+      clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+    }
+    .env-fold-bottom {
+      background: linear-gradient(0deg, #f7fcfb 0%, #dff4f2 100%);
+      clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+      box-shadow: inset 0 2px 10px rgba(28, 159, 163, 0.08);
+    }
+
+    /* Animated Top Flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #fdfaf3 0%, #e4f6f5 100%);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      filter: drop-shadow(0 6px 10px rgba(16, 65, 70, 0.1));
+    }
+    .envelope-box.opened .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    /* Wax Seal Button */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.8);
+      background: radial-gradient(circle at 32% 30%, #6ce0da 0%, #2ebdb9 52%, #198d91 100%);
+      box-shadow:
+        0 8px 22px rgba(16, 65, 70, 0.3),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -3px 8px rgba(16, 65, 70, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 1.5rem;
+      z-index: 6;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    }
+    .wax-seal:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .envelope-box.opened .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .envelope-hint {
+      margin-top: 1.15rem;
+      font-family: var(--font-hand);
+      font-size: 1.38rem;
+      color: var(--teal-muted);
+      transition: opacity 0.4s ease;
+    }
+    .envelope-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Unfolded Full Love Letter Paper */
+    .letter-wrapper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(28px);
+      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), max-height 1.2s ease;
+    }
+    .letter-wrapper.open {
+      max-height: 4500px;
+      opacity: 1;
+      transform: translateY(0);
+      overflow: visible;
+    }
+
+    .letter-paper {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(204, 245, 243, 0.26), transparent 45%),
+        radial-gradient(circle at 88% 92%, rgba(217, 195, 158, 0.14), transparent 42%),
+        #fffdf7;
+      border-radius: 18px;
+      padding: clamp(2rem, 5vw, 3.6rem) clamp(1.5rem, 5vw, 3.4rem);
+      border: 1px solid rgba(46, 189, 185, 0.32);
+      box-shadow:
+        0 26px 65px -20px rgba(16, 65, 70, 0.16),
+        0 0 0 6px #fffdf7,
+        0 0 0 7px rgba(86, 209, 203, 0.28);
+      text-align: left;
+    }
+
+    .letter-date {
+      text-align: right;
+      font-family: var(--font-hand);
+      font-size: 1.4rem;
+      color: var(--teal-muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .letter-floral-divider {
+      text-align: center;
+      color: var(--aqua-primary);
+      margin: 0 auto 1.8rem;
+      opacity: 0.75;
+    }
+
+    .letter-body {
+      font-family: var(--font-poem);
+      font-size: clamp(1.22rem, 2.35vw, 1.38rem);
+      line-height: 1.92;
+      color: #144449;
+      letter-spacing: 0.01em;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    .letter-signature {
+      margin-top: 2.6rem;
+      padding-top: 1.4rem;
+      border-top: 1px dashed rgba(46, 189, 185, 0.32);
+      text-align: right;
+    }
+    .sig-line {
+      font-family: var(--font-hand);
+      font-size: clamp(1.6rem, 3.6vw, 2.05rem);
+      color: var(--teal-ink);
+      line-height: 1.32;
+    }
+    .sig-sub {
+      font-family: var(--font-poem);
+      font-style: italic;
+      font-size: clamp(1.2rem, 2.6vw, 1.38rem);
+      color: var(--aqua-deep);
+      margin-top: 0.25rem;
+    }
+
+    /* Finale Love Burst Button */
+    .finale-actions {
+      margin-top: 2.2rem;
+      text-align: center;
+    }
+    .btn-love {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.95rem 2.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(46, 189, 185, 0.45);
+      background: linear-gradient(135deg, #ffffff 0%, #e6f8f7 100%);
+      color: var(--teal-ink);
+      font-family: var(--font-ui);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 12px 28px -10px rgba(28, 159, 163, 0.35);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+    .btn-love:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: linear-gradient(135deg, #e6f8f7 0%, #ccf5f3 100%);
+      box-shadow: 0 16px 34px -10px rgba(28, 159, 163, 0.48);
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 2.5rem 1.25rem 3.5rem;
+      font-size: 0.84rem;
+      color: var(--teal-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 2.1rem;
+        max-width: 440px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .note-card, .note-inner {
+        min-height: 256px;
+      }
+      .music-card {
+        flex-wrap: wrap;
+        justify-content: center;
+        text-align: center;
+        padding: 1.35rem 1.2rem;
+      }
+      .music-progress-row, .music-actions {
+        justify-content: center;
+      }
+      .music-info {
+        flex: 1 1 200px;
+      }
+      .note-back {
+        padding: 1.35rem 1.25rem 1.25rem 2.4rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero {
+        padding-top: 3.5rem;
+      }
+      .hero-polaroid-meta {
+        padding: 1rem 1.5rem 1.15rem;
+      }
+      .wax-seal {
+        width: 58px;
+        height: 58px;
+        font-size: 1.25rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Faint nostalgic film grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Ambient drifting bokeh & petals canvas -->
+  <canvas id="ambienceCanvas" aria-hidden="true"></canvas>
+
+  <!-- Interactive sparkles & white hearts burst canvas -->
+  <canvas id="burstCanvas" aria-hidden="true"></canvas>
+
+  <!-- Hidden Audio Element for "Donde Nadie Pueda Ir" -->
+  <audio id="bgMusic" src="musica.mp3" loop preload="metadata"></audio>
+  <input id="mp3FileInput" type="file" accept="audio/*" hidden />
+
+  <main>
+    <!-- ===============================================================
+         1. PORTADA (HERO SECTION) — NO SUBTITLE
+         =============================================================== -->
+    <section class="hero" id="portada">
+      <!-- Subtle translucent botanical lily line-art SVG -->
+      <svg class="botanical-decor botanical-top-left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M25 180 C45 120, 85 80, 155 30" stroke-linecap="round"/>
+        <path d="M68 118 C42 96, 36 64, 58 46 C72 68, 76 92, 68 118 Z"/>
+        <path d="M98 86 C122 88, 150 76, 162 52 C136 52, 112 64, 98 86 Z"/>
+        <path d="M118 58 C108 32, 116 14, 134 10 C138 30, 132 46, 118 58 Z"/>
+        <circle cx="155" cy="30" r="3" fill="currentColor" opacity="0.4"/>
+      </svg>
+
+      <svg class="botanical-decor botanical-bottom-right" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2">
+        <path d="M25 180 C45 120, 85 80, 155 30" stroke-linecap="round"/>
+        <path d="M68 118 C42 96, 36 64, 58 46 C72 68, 76 92, 68 118 Z"/>
+        <path d="M98 86 C122 88, 150 76, 162 52 C136 52, 112 64, 98 86 Z"/>
+        <circle cx="155" cy="30" r="3" fill="currentColor" opacity="0.4"/>
+      </svg>
+
+      <!-- Twinkling 4-point stars -->
+      <span class="twinkle-star" style="top:14%;left:14%;font-size:1.3rem;">✦</span>
+      <span class="twinkle-star gold" style="top:20%;right:16%;font-size:1rem;animation-delay:1.1s;">✦</span>
+      <span class="twinkle-star" style="bottom:20%;left:18%;font-size:0.95rem;animation-delay:2.2s;">✦</span>
+      <span class="twinkle-star gold" style="bottom:16%;right:14%;font-size:1.25rem;animation-delay:0.6s;">✦</span>
+
+      <div class="hero-frame">
+        <div class="washi washi-hero-tl" aria-hidden="true"></div>
+        <div class="washi washi-hero-tr" aria-hidden="true"></div>
+
+        <div class="hero-emblem" aria-hidden="true">
+          <span class="hero-emblem-line"></span>
+          <span>✦</span>
+          <span class="hero-emblem-line"></span>
+        </div>
+
+        <h1 class="hero-title">10 cosas que odio de ti</h1>
+
+        <div>
+          <div class="hero-polaroid-meta">
+            <div class="meta-row"><strong>Para:</strong> Reili</div>
+            <div class="meta-row"><strong>De:</strong> Jadiel</div>
+            <div class="meta-date">23/12/2026</div>
+          </div>
+        </div>
+
+        <div>
+          <button type="button" class="btn-primary" id="openCardsBtn">
+            Abrir las cartas <span>✦</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         2. MUSIC DEDICATION PLAYER ("Donde Nadie Pueda Ir" — Manuel Medrano)
+         =============================================================== -->
+    <section class="music-section reveal" id="musica">
+      <div class="music-card">
+        <div class="vinyl-wrap" id="vinylToggle" title="Reproducir o pausar canción">
+          <div class="vinyl-disc" id="vinylDisc">
+            <div class="vinyl-label">
+              <div class="vinyl-hole"></div>
+            </div>
+          </div>
+          <div class="vinyl-sheen"></div>
+        </div>
+
+        <div class="music-info">
+          <div class="music-tag">Nuestra canción · Dedicada a ti, Reili</div>
+          <div class="music-title">Donde Nadie Pueda Ir</div>
+          <div class="music-artist">Manuel Medrano</div>
+
+          <div class="music-progress-row">
+            <div class="music-bar-track" id="progressTrack" role="progressbar" aria-label="Progreso de canción">
+              <div class="music-bar-fill" id="progressFill"></div>
+            </div>
+            <div class="equalizer" id="equalizer" aria-hidden="true">
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+              <span class="eq-bar"></span>
+            </div>
+          </div>
+
+          <div class="music-actions">
+            <span class="music-status-note" id="musicStatus">Listo para reproducir</span>
+            <label for="mp3FileInput" class="mp3-pill">Elegir archivo MP3</label>
+          </div>
+        </div>
+
+        <button type="button" class="music-play-btn" id="playPauseBtn" aria-label="Reproducir o pausar">
+          <svg id="playIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         3. LAS 10 CARTAS INTERACTIVAS
+         =============================================================== -->
+    <section class="cards-section" id="cartas">
+      <header class="section-header reveal">
+        <div class="section-hand-tag">10 razones</div>
+        <div class="section-divider" aria-hidden="true">
+          <span class="line"></span>
+          <span>✦</span>
+          <span class="line"></span>
+        </div>
+
+        <div class="tracker-bar">
+          <div class="tracker-pill" id="trackerPill">0 / 10 cartas abiertas</div>
+          <button type="button" class="utility-btn" id="openAllBtn">Abrir todas</button>
+          <button type="button" class="utility-btn" id="resetCardsBtn">Reiniciar</button>
+        </div>
+      </header>
+
+      <div class="cards-grid" id="cardsGrid">
+        <!-- Cards generated cleanly via JavaScript -->
+      </div>
+
+      <div class="cards-finale-cta reveal">
+        <button type="button" class="btn-unlock" id="goToFinalBtn">
+          Leer el final <span>✦</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===============================================================
+         4. EL FINAL (TURNING POINT + SEALED ENVELOPE LETTER)
+         =============================================================== -->
+    <section class="final-section" id="final">
+      <div class="final-container reveal">
+        <div class="section-divider" aria-hidden="true">
+          <span class="line"></span>
+          <span>✦</span>
+          <span class="line"></span>
+        </div>
+
+        <blockquote class="turning-point-quote">
+          Pero sobre todo, odio que no te odio ni un poco, ni siquiera un pelín, porque contigo quiero todo, contigo quiero vivir.
+          <div class="turning-point-underline" aria-hidden="true"></div>
+        </blockquote>
+
+        <p class="bridge-phrase">
+          Eres todo lo que anhelo en mi vida y todo lo que necesito, es por eso que te escribo esto...
+        </p>
+
+        <!-- Interactive Vintage Sealed Envelope -->
+        <div class="envelope-stage">
+          <div class="envelope-box" id="envelopeBox" role="button" tabindex="0" aria-label="Abrir sobre con tu carta">
+            <div class="env-fold-left"></div>
+            <div class="env-fold-right"></div>
+            <div class="env-fold-bottom"></div>
+            <div class="env-flap"></div>
+            <button type="button" class="wax-seal" id="waxSealBtn" aria-label="Toca el sello para abrir tu carta">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </button>
+          </div>
+          <div class="envelope-hint" id="envelopeHint">Toca el sello para abrir tu carta ✦</div>
+        </div>
+
+        <!-- Unfolded Love Letter -->
+        <div class="letter-wrapper" id="letterWrapper" aria-live="polite">
+          <article class="letter-paper">
+            <div class="letter-date">23 de diciembre de 2026</div>
+
+            <div class="letter-floral-divider" aria-hidden="true">
+              <svg width="96" height="18" viewBox="0 0 96 18" fill="none" stroke="currentColor" stroke-width="1">
+                <line x1="0" y1="9" x2="36" y2="9" opacity="0.5"/>
+                <path d="M48 2 L50.5 7 L56 9 L50.5 11 L48 16 L45.5 11 L40 9 L45.5 7 Z" fill="currentColor" opacity="0.7"/>
+                <line x1="60" y1="9" x2="96" y2="9" opacity="0.5"/>
+              </svg>
+            </div>
+
+            <p class="letter-body">Eres el amor que nunca tuve, quizá te lo digo la mayoría de veces pero nunca había soñado con algo así, siento que decir que eres la mujer de mis sueños sería limitarte, eres alguien mucho más allá de eso, eres alguien detallista, que me permite ser amoroso, que siempre está velando por mí y amándome a cada instante, a veces desearía que fueras mas amorosa pero son deseos egoístas siendo que por primera vez en tu vida, dejas que alguien sea tan cercana físicamente contigo, y amo todo eso, amo cada célula tuya, amo cada cosa que me haces pensar, amo el como eres conmigo, amo el como te expresas conmigo, amo el como cuando me siento mal me haces sentir como el mejor hombre del mundo, que cuando me siento feo haces que me sienta alguien hermoso, amo tus chistes, AMO TODOOO DE TIII, y siento que la palabra amar es un concepto super limitado para expresar lo que siento por ti, te amo un universo y te adoro con toda mi alma, eres el amor de mis vidas porque cuando muramos, espero poder encontrarme contigo en la otra vida a pesar de que falte mucho para eso, quiero vivir contigo por el resto de mi vida, te extraño con todo mi ser, eres esa persona que quiero a mi lado, no sé como expresar todo el amor que siento por ti, cada día te vas haciendo más hermosa y nunca puedo dejarte de mirar, nunca puedo dejar de pensar en ti, nunca dejo de extrañarte, a veces quisiera que sepas todo lo que siento por ti, eres mi alma gemela, mi novia, mi mejor amiga, mi todo, mi única opción, quiero cumplir ese sueño que he tenido toda mi vida contigo, quiero que seas la primera persona que y última que lo experimente, aunque al final no creo que eso quede en mis manos, solo eso, feliz aniversario mi cielo hermoso mi beba de mi corazón, TE AMO MUCHO MUCHO MUCHISSISISIIIIIMOOO, Te amo hasta donde alcanza lo inimaginable, y aun allí me quedaría corto 🤍🤍.</p>
+
+            <div class="letter-signature">
+              <div class="sig-line">De: Jadiel tu esposito lindo</div>
+              <div class="sig-sub">Para: Reili el amor de mi vida 💕.</div>
+            </div>
+          </article>
+
+          <div class="finale-actions">
+            <button type="button" class="btn-love" id="loveBurstBtn">Lanzar amor 🤍</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      23/12/2026 · Hecho con todo mi amor para Reili · "Donde Nadie Pueda Ir" — Manuel Medrano
+    </footer>
+  </main>
+
+  <!-- Compact Floating Audio Toggle Pill -->
+  <button type="button" class="floating-audio-pill" id="floatingAudioPill" aria-label="Control de música">
+    <span class="floating-dot" id="floatingDot">♪</span>
+    <span>Donde Nadie Pueda Ir</span>
+  </button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =================================================================
+         1. EXACT VERBATIM REASONS DATA
+         ================================================================= */
+      const reasons = [
+        "Odio tu sonrisa y tu forma de reir",
+        "Odio cuando me miras inconscientemente y me haces existir",
+        "Odio el como también te enojas conmigo",
+        "Y odio cuando me haces sentir como tu abrigo",
+        "Odio cuando me abrazas, me haces sentir que todo estará bien",
+        "Y también odio como con tus bromas y tus lindos te odio me dejas poder ser",
+        "Odio cuando me miras a los ojos y siento que lees mi mente",
+        "Y odio el como entras en mi alma, como si fuera alguien aparente",
+        "Odio el dia en que te conocí",
+        "Y odio el día en que me fijé en ti"
+      ];
+
+      const tapeColors = [
+        "rgba(142, 230, 225, 0.56)",
+        "rgba(255, 255, 255, 0.72)",
+        "rgba(165, 236, 231, 0.52)",
+        "rgba(204, 245, 243, 0.68)",
+        "rgba(130, 220, 215, 0.48)"
+      ];
+
+      const cardTilts = [-1.1, 0.9, -0.7, 1.2, -1.0, 0.8, -0.9, 1.0, -0.6, 1.1];
+      const tapeTilts = [-2.8, 2.2, -1.6, 3.0, -2.1, 1.8, -2.5, 2.6, -1.4, 2.1];
+
+      /* =================================================================
+         2. RENDER 10 INTERACTIVE POLAROID / LOVE-NOTE CARDS
+         ================================================================= */
+      const cardsGrid = document.getElementById('cardsGrid');
+      const trackerPill = document.getElementById('trackerPill');
+      const goToFinalBtn = document.getElementById('goToFinalBtn');
+      const openedSet = new Set();
+
+      reasons.forEach((text, index) => {
+        const num = String(index + 1).padStart(2, '0');
+        const card = document.createElement('div');
+        card.className = 'note-card reveal';
+        card.style.setProperty('--card-tilt', `${cardTilts[index]}deg`);
+        card.style.setProperty('--tape-tilt', `${tapeTilts[index]}deg`);
+        card.style.setProperty('--tape-color', tapeColors[index % tapeColors.length]);
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Razón ${num}. Toca para abrir`);
+
+        card.innerHTML = `
+          <div class="note-washi" aria-hidden="true"></div>
+          <div class="note-inner">
+            <div class="note-face note-front">
+              <div class="front-top-row">
+                <span>Carta ${num}</span>
+                <span class="postmark-stamp">23 · XII · 2026</span>
+              </div>
+              <div class="front-center">
+                <div class="front-number">${num}</div>
+                <div class="front-prompt">Toca para abrir ✦</div>
+              </div>
+              <div style="color:var(--aqua-deep);opacity:0.55;font-size:0.9rem;" aria-hidden="true">✦</div>
+            </div>
+            <div class="note-face note-back">
+              <div class="note-back-header">
+                <span class="note-back-label">Razón ${num}</span>
+                <span class="note-back-spark" aria-hidden="true">✦</span>
+              </div>
+              <div class="note-back-body">
+                <p class="note-back-text">${text}</p>
+              </div>
+              <div class="note-back-footer">Para Reili · 23/12/2026</div>
+            </div>
+          </div>
+        `;
+
+        const toggleFlip = (e) => {
+          const isNowFlipped = card.classList.toggle('flipped');
+          if (isNowFlipped) {
+            openedSet.add(index);
+            const rect = card.getBoundingClientRect();
+            const cx = e && e.clientX ? e.clientX : rect.left + rect.width / 2;
+            const cy = e && e.clientY ? e.clientY : rect.top + rect.height / 2;
+            spawnBurst(cx, cy, 14, 'sparkle');
+          } else {
+            openedSet.delete(index);
+          }
+          updateTracker();
+        };
+
+        card.addEventListener('click', toggleFlip);
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            toggleFlip();
+          }
+        });
+
+        cardsGrid.appendChild(card);
+      });
+
+      function updateTracker() {
+        const count = openedSet.size;
+        trackerPill.textContent = `${count} / 10 cartas abiertas`;
+        if (count === 10) {
+          goToFinalBtn.classList.add('ready');
+          trackerPill.textContent = `10 / 10 cartas abiertas ✦`;
+        } else {
+          goToFinalBtn.classList.remove('ready');
+        }
+      }
+
+      document.getElementById('openAllBtn').addEventListener('click', () => {
+        const allCards = cardsGrid.querySelectorAll('.note-card');
+        allCards.forEach((c, idx) => {
+          c.classList.add('flipped');
+          openedSet.add(idx);
+        });
+        updateTracker();
+        spawnBurst(window.innerWidth / 2, window.innerHeight * 0.45, 22, 'sparkle');
+      });
+
+      document.getElementById('resetCardsBtn').addEventListener('click', () => {
+        const allCards = cardsGrid.querySelectorAll('.note-card');
+        allCards.forEach((c) => c.classList.remove('flipped'));
+        openedSet.clear();
+        updateTracker();
+      });
+
+      /* =================================================================
+         3. SMOOTH NAVIGATION BUTTONS
+         ================================================================= */
+      document.getElementById('openCardsBtn').addEventListener('click', (e) => {
+        spawnBurst(e.clientX || window.innerWidth / 2, e.clientY || window.innerHeight / 2, 18, 'sparkle');
+        document.getElementById('cartas').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      goToFinalBtn.addEventListener('click', () => {
+        document.getElementById('final').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      /* =================================================================
+         4. INTERACTIVE SEALED ENVELOPE & LOVE LETTER
+         ================================================================= */
+      const envelopeBox = document.getElementById('envelopeBox');
+      const waxSealBtn = document.getElementById('waxSealBtn');
+      const envelopeHint = document.getElementById('envelopeHint');
+      const letterWrapper = document.getElementById('letterWrapper');
+      let envelopeOpened = false;
+
+      function openEnvelope(e) {
+        if (envelopeOpened) return;
+        envelopeOpened = true;
+        envelopeBox.classList.add('opened');
+        envelopeHint.classList.add('hidden');
+        const rect = waxSealBtn.getBoundingClientRect();
+        spawnBurst(
+          (e && e.clientX) || rect.left + rect.width / 2,
+          (e && e.clientY) || rect.top + rect.height / 2,
+          28,
+          'heart'
+        );
+        setTimeout(() => {
+          letterWrapper.classList.add('open');
+          setTimeout(() => {
+            letterWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 260);
+        }, 420);
+      }
+
+      waxSealBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openEnvelope(e);
+      });
+      envelopeBox.addEventListener('click', openEnvelope);
+      envelopeBox.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      document.getElementById('loveBurstBtn').addEventListener('click', (e) => {
+        const cx = e.clientX || window.innerWidth / 2;
+        const cy = e.clientY || window.innerHeight * 0.65;
+        spawnBurst(cx, cy, 38, 'heart');
+        spawnBurst(window.innerWidth * 0.25, window.innerHeight * 0.55, 16, 'heart');
+        spawnBurst(window.innerWidth * 0.75, window.innerHeight * 0.55, 16, 'heart');
+      });
+
+      /* =================================================================
+         5. MUSIC PLAYER ("Donde Nadie Pueda Ir" — Manuel Medrano)
+         ================================================================= */
+      const audio = document.getElementById('bgMusic');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const vinylToggle = document.getElementById('vinylToggle');
+      const vinylDisc = document.getElementById('vinylDisc');
+      const equalizer = document.getElementById('equalizer');
+      const playIcon = document.getElementById('playIcon');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const progressFill = document.getElementById('progressFill');
+      const progressTrack = document.getElementById('progressTrack');
+      const musicStatus = document.getElementById('musicStatus');
+      const mp3FileInput = document.getElementById('mp3FileInput');
+      const floatingAudioPill = document.getElementById('floatingAudioPill');
+      const floatingDot = document.getElementById('floatingDot');
+
+      let visualPlaying = false;
+      let demoInterval = null;
+      let demoProgress = 0;
+
+      function setPlayingUI(isPlaying, labelText) {
+        visualPlaying = isPlaying;
+        vinylDisc.classList.toggle('playing', isPlaying);
+        equalizer.classList.toggle('playing', isPlaying);
+        playIcon.style.display = isPlaying ? 'none' : 'block';
+        pauseIcon.style.display = isPlaying ? 'block' : 'none';
+        floatingDot.textContent = isPlaying ? '❚❚' : '♪';
+        if (labelText) musicStatus.textContent = labelText;
+      }
+
+      function stopDemoProgress() {
+        if (demoInterval) {
+          clearInterval(demoInterval);
+          demoInterval = null;
+        }
+      }
+
+      function startDemoProgress() {
+        stopDemoProgress();
+        demoInterval = setInterval(() => {
+          demoProgress = (demoProgress + 0.6) % 100;
+          progressFill.style.width = `${demoProgress}%`;
+        }, 300);
+      }
+
+      function toggleAudio() {
+        if (visualPlaying) {
+          try { audio.pause(); } catch (_) {}
+          stopDemoProgress();
+          setPlayingUI(false, 'En pausa');
+          return;
+        }
+
+        // Try real audio playback silently; fall back gracefully to aesthetic preview
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              stopDemoProgress();
+              setPlayingUI(true, 'Reproduciendo · Donde Nadie Pueda Ir');
+            })
+            .catch(() => {
+              // File not yet placed next to index.html — run silent aesthetic vinyl preview
+              setPlayingUI(true, 'Vista previa visual (añade musica.mp3)');
+              startDemoProgress();
+            });
+        } else {
+          setPlayingUI(true, 'Vista previa visual (añade musica.mp3)');
+          startDemoProgress();
+        }
+      }
+
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration && !isNaN(audio.duration)) {
+          const pct = (audio.currentTime / audio.duration) * 100;
+          progressFill.style.width = `${pct}%`;
+        }
+      });
+
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        if (audio.duration && !isNaN(audio.duration)) {
+          audio.currentTime = ratio * audio.duration;
+        } else {
+          demoProgress = ratio * 100;
+        }
+        progressFill.style.width = `${ratio * 100}%`;
+      });
+
+      mp3FileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const objectUrl = URL.createObjectURL(file);
+        audio.src = objectUrl;
+        audio.load();
+        stopDemoProgress();
+        audio.play()
+          .then(() => {
+            setPlayingUI(true, 'Reproduciendo tu archivo MP3');
+          })
+          .catch(() => {
+            setPlayingUI(false, 'Archivo cargado · pulsa play');
+          });
+      });
+
+      playPauseBtn.addEventListener('click', toggleAudio);
+      vinylToggle.addEventListener('click', toggleAudio);
+      floatingAudioPill.addEventListener('click', toggleAudio);
+
+      // Show floating audio pill after scrolling past hero
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > window.innerHeight * 0.65) {
+          floatingAudioPill.classList.add('show');
+        } else {
+          floatingAudioPill.classList.remove('show');
+        }
+      }, { passive: true });
+
+      /* =================================================================
+         6. INTERSECTION OBSERVER (WITH GRACEFUL FALLBACK)
+         ================================================================= */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* =================================================================
+         7. AMBIENT BOKEH & PETALS CANVAS + INTERACTIVE BURST CANVAS
+         ================================================================= */
+      const ambCanvas = document.getElementById('ambienceCanvas');
+      const ambCtx = ambCanvas.getContext('2d');
+      const burstCanvas = document.getElementById('burstCanvas');
+      const burstCtx = burstCanvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      const motes = [];
+      const particles = [];
+
+      function resizeCanvases() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        ambCanvas.width = width;
+        ambCanvas.height = height;
+        burstCanvas.width = width;
+        burstCanvas.height = height;
+      }
+      window.addEventListener('resize', resizeCanvases);
+      resizeCanvases();
+
+      const moteCount = Math.min(28, Math.floor(width / 42));
+      for (let i = 0; i < moteCount; i++) {
+        motes.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 14 + 4,
+          vx: (Math.random() - 0.5) * 0.25,
+          vy: -(Math.random() * 0.28 + 0.08),
+          alpha: Math.random() * 0.22 + 0.08,
+          isPetal: i % 5 === 0,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.01
+        });
+      }
+
+      function spawnBurst(x, y, count, mode) {
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 4.2 + 1.4;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - (mode === 'heart' ? 2.2 : 1.0),
+            size: mode === 'heart' ? Math.random() * 9 + 7 : Math.random() * 6 + 4,
+            alpha: 1,
+            decay: Math.random() * 0.016 + 0.012,
+            color: i % 3 === 0 ? '#ffffff' : (i % 3 === 1 ? '#56d1cb' : '#d9c39e'),
+            type: mode === 'heart' ? (i % 2 === 0 ? 'heart' : 'sparkle') : 'sparkle',
+            rot: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function drawHeart(ctx, x, y, size, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.4);
+        ctx.bezierCurveTo(-s, -s * 0.4, -s * 1.1, s * 0.9, 0, s * 1.5);
+        ctx.bezierCurveTo(s * 1.1, s * 0.9, s, -s * 0.4, 0, s * 0.4);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSparkle(ctx, x, y, size, color, alpha, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.quadraticCurveTo(0, 0, size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, size);
+        ctx.quadraticCurveTo(0, 0, -size, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -size);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function animate() {
+        ambCtx.clearRect(0, 0, width, height);
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          m.rot += m.vRot;
+          if (m.y < -30) { m.y = height + 30; m.x = Math.random() * width; }
+          if (m.x < -30) m.x = width + 30;
+          if (m.x > width + 30) m.x = -30;
+
+          ambCtx.save();
+          ambCtx.globalAlpha = m.alpha;
+          if (m.isPetal) {
+            ambCtx.translate(m.x, m.y);
+            ambCtx.rotate(m.rot);
+            ambCtx.fillStyle = '#ffffff';
+            ambCtx.beginPath();
+            ambCtx.ellipse(0, 0, m.r * 0.55, m.r * 0.28, 0, 0, Math.PI * 2);
+            ambCtx.fill();
+          } else {
+            const g = ambCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+            g.addColorStop(0, 'rgba(255,255,255,0.9)');
+            g.addColorStop(1, 'rgba(142,230,225,0)');
+            ambCtx.fillStyle = g;
+            ambCtx.beginPath();
+            ambCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ambCtx.fill();
+          }
+          ambCtx.restore();
+        }
+
+        burstCtx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.045;
+          p.alpha -= p.decay;
+          p.rot += 0.03;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          if (p.type === 'heart') {
+            drawHeart(burstCtx, p.x, p.y, p.size, p.color, p.alpha);
+          } else {
+            drawSparkle(burstCtx, p.x, p.y, p.size, p.color, p.alpha, p.rot);
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', () => {
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>
